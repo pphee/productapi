@@ -1,0 +1,16 @@
+version: "2"
+packages:
+  github.com/pphee/productapi/repository:
+    config:
+      dir: mock/mockrepository
+      outpkg: mockrepository
+      filename: mock_{{.InterfaceName}}.go
+    interfaces:
+      ProductRepository:
+  github.com/pphee/productapi/usecase:
+    config:
+      dir: mock/mockusecase
+      outpkg: mockusecase
+      filename: mock_{{.InterfaceName}}.go
+    interfaces:
+      ProductUsecase:

@@ -1,0 +1,140 @@
+basePath: /
+definitions:
+  dto.CreateProductData:
+    properties:
+      data1:
+        type: string
+      data2:
+        type: string
+    type: object
+  dto.CreateProductRequest:
+    properties:
+      description:
+        type: string
+      name:
+        type: string
+      price:
+        type: number
+      sale_price:
+        type: number
+    required:
+    - name
+    - price
+    type: object
+  dto.CreateProductResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.CreateProductData'
+      error_code:
+        type: string
+      successful:
+        type: boolean
+    type: object
+  dto.DataResponse:
+    properties:
+      data: {}
+      error_code:
+        type: string
+      successful:
+        type: boolean
+    type: object
+  dto.Response:
+    properties:
+      error_code:
+        type: string
+      successful:
+        type: boolean
+    type: object
+  dto.UpdateProductRequest:
+    properties:
+      description:
+        example: A nice widget
+        type: string
+      name:
+        example: Widget
+        type: string
+      price:
+        example: 99.99
+        type: number
+      sale_price:
+        example: 89.99
+        type: number
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: REST API for product management
+  title: Product API
+  version: "1.0"
+paths:
+  /product:
+    post:
+      consumes:
+      - application/json
+      description: Create a new product record
+      parameters:
+      - description: Product payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.CreateProductResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.DataResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.DataResponse'
+      summary: Create a product
+      tags:
+      - product
+  /product/{id}:
+    patch:
+      consumes:
+      - application/json
+      description: Partial update — only provided fields are written. Send null to
+        clear a nullable field.
+      parameters:
+      - description: Product ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Fields to update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.Response'
+      summary: Update a product
+      tags:
+      - product
+swagger: "2.0"
